@@ -1,22 +1,74 @@
-import Link from "next/link";
-import * as db from "../../../../database";
+"use client";
 
-export default async function AssignmentEditor({
-  params,
-}:{
-  params : Promise<{ cid: string; aid: string}>;
-} ){
-   const { cid, aid } = await params;
-   const assignment = db.assignments.find((a) => a._id === aid);
+import { useState } from "react";
+import Link from "next/link";
+import { useParams, useRouter } from "next/navigation";
+import {
+  emptyAssignment,
+  useAssignmentsStore,
+  type Assignment,
+} from "../../../../store/assignmentsStore";
+import { useAccountContext } from "../../../../account/AccountContext";
+
+export default function AssignmentEditor(){
+  const { cid, aid } = useParams<{ cid: string; aid: string }>();
+  const router = useRouter();
+  const { currentUser } = useAccountContext();
+  const isFaculty = currentUser?.role === "FACULTY";
+  const isNew = aid === "new";
+  const existing = useAssignmentsStore((state) =>
+    state.assignments.find((a) => a._id === aid),
+  );
+  const addAssignment = useAssignmentsStore((state) => state.addAssignment);
+  const updateAssignment = useAssignmentsStore(
+    (state) => state.updateAssignment,
+  );
+  const [draft, setDraft] = useState<Assignment | null>(() =>
+    isNew ? { ...emptyAssignment, course: cid } : (existing ?? null),
+  );
+  const listHref = `/courses/${cid}/assignments`;
+
+  if (isNew && !isFaculty) {
+    return (
+      <div id="wd-assignments-editor">
+        <p>Only faculty can create assignments.</p>
+        <Link href={listHref} id="wd-cancel">Back</Link>
+      </div>
+    );
+  }
+  if (!draft) {
+    return (
+      <div id="wd-assignments-editor">
+        <p>Assignment not found.</p>
+        <Link href={listHref} id="wd-cancel">Back</Link>
+      </div>
+    );
+  }
+
+  const save = () => {
+    if (isNew) {
+      addAssignment(draft);
+    } else {
+      updateAssignment(draft);
+    }
+    router.push(listHref);
+  };
 
   return (
     <div id="wd-assignments-editor">
        <label htmlFor="wd-name">Assignment Name</label>
-      <input id="wd-name" defaultValue={assignment?.title ?? ""} /> <br /><br />
-      <span>Assignment id: {aid}</span>
+      <input
+        id="wd-name"
+        value={draft.title}
+        disabled={!isFaculty}
+        onChange={(e) => setDraft({ ...draft, title: e.target.value })}
+      /> <br /><br />
+      <span>Assignment id: {isNew ? "new" : aid}</span>
       <textarea
         id="wd-description"
-        defaultValue={assignment?.description ?? ""}
+        value={draft.description}
+        disabled={!isFaculty}
+        onChange={(e) => setDraft({ ...draft, description: e.target.value })}
         rows={8}
         className="w-full"
       /> <br />
@@ -27,7 +79,15 @@ export default async function AssignmentEditor({
               <label htmlFor="wd-points">Points</label>
             </td>
             <td>
-              <input id="wd-points" defaultValue={assignment?.points ?? 100} />
+              <input
+                id="wd-points"
+                type="number"
+                value={draft.points}
+                disabled={!isFaculty}
+                onChange={(e) =>
+                  setDraft({ ...draft, points: Number(e.target.value) })
+                }
+              />
             </td>
           </tr>
           <tr>
@@ -38,7 +98,9 @@ export default async function AssignmentEditor({
               <input
                 type="date"
                 id="wd-due-date"
-                defaultValue={assignment?.due}
+                value={draft.due}
+                disabled={!isFaculty}
+                onChange={(e) => setDraft({ ...draft, due: e.target.value })}
               />
             </td>
           </tr>
@@ -50,19 +112,25 @@ export default async function AssignmentEditor({
               <input
                 type="date"
                 id="wd-available-from"
-                defaultValue={assignment?.available}
+                value={draft.available}
+                disabled={!isFaculty}
+                onChange={(e) =>
+                  setDraft({ ...draft, available: e.target.value })
+                }
               />
             </td>
           </tr>
         </tbody>
       </table>
       <br />
-      <Link href={`/courses/${cid}/assignments/${aid}`} id="wd-cancel">
-        Cancel
+      <Link href={listHref} id="wd-cancel">
+        {isFaculty ? "Cancel" : "Back"}
       </Link>{" "}
-      <Link href={`/courses/${cid}/assignments/${aid}`} id="wd-save">
-        Save
-      </Link>
+      {isFaculty && (
+        <button type="button" id="wd-save" onClick={save}>
+          Save
+        </button>
+      )}
       {/*<div className="w-full ">
         <label 
           className="w-full font-semibold" 

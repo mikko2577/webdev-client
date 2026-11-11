@@ -1,20 +1,23 @@
-import { FaUserCircle } from "react-icons/fa";
-import * as db from "../../../../database";
+"use client";
 
-export default async function PeopleTable(
-  {
-  params,
-}: {
-  params: Promise<{ cid: string }>;
-}
-) {
-  const { cid } = await params;
-  const { users, enrollments } = db;
-  const enrolled = users.filter((usr) =>
-    enrollments.some(
-      (enrollment) => enrollment.user === usr._id && enrollment.course === cid,
-    ),
-  );
+import { useParams } from "next/navigation";
+import { FaUserCircle } from "react-icons/fa";
+import { users } from "../../../../database";
+import { emptyUser } from "../../../../account/AccountContext";
+import { useEnrollmentsStore } from "../../../../store/enrollmentsStore";
+
+export default function PeopleTable() {
+  const { cid } = useParams<{ cid: string }>();
+  const enrollments = useEnrollmentsStore((state) => state.enrollments);
+  const enrolled = enrollments
+    .filter((enrollment) => enrollment.course === cid)
+    .map(
+      (enrollment) =>
+        users.find((usr) => usr._id === enrollment.user) ?? {
+          ...emptyUser,
+          _id: enrollment.user,
+        },
+    );
 
   return (
     <div id="wd-people-table" className="overflow-x-auto">
