@@ -2,7 +2,7 @@
 
 import {useState, type FormEvent} from "react";
 import {ProfileProvider, useProfileContext} from "./ProfileContext";
-import { validateProfile, type profileErrors} from "../profile/profile";
+import { validateProfile, type ProfileErrors} from "../profile/profile";
 import ProfileFields from "../profile/ProfileFields";
 import ProfileAlert from "../profile/ProfileAlert";
 
@@ -16,6 +16,7 @@ function ContextProfileFormBody(){
 		setSubmitted(true);
 	};
 	return (
+	<div>
 		<form id="wd-context-profile-form" onSubmit={save} noValidate>
 			<h2>Profile (React Context)</h2>
 			<ProfileAlert id="wd-context-profile-alert" submitted={submitted} errors={errors}/>
@@ -26,6 +27,7 @@ function ContextProfileFormBody(){
 			</button>
 			<pre>{JSON.stringify(profile, null, 2)}</pre>
 		</form>
+	</div>
 	)
 }
 

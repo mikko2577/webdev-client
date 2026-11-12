@@ -1,9 +1,9 @@
 import {create} from "zustand";
 
-type ConterStore = {
+type CounterStore = {
 	count: number;
 	up: () => void;
-	donw: () => void;
+	down: () => void;
 };
 
 export const useCounterStore = create<CounterStore>((set)=>({

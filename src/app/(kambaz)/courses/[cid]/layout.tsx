@@ -39,7 +39,7 @@ export default function CoursesLayout({
         <div className="flex gap-4">
           {showCourseNav ? (
           <div className="hidden w-[140px] shrink-0 md:block">
-            <CourseNavigation cid={cid} />
+            <CourseNavigation cid={courseId} />
           </div>
            ) : null}
           <div className="min-w-0 flex-1">{children}</div>

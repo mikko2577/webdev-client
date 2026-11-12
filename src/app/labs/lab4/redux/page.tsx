@@ -1,8 +1,10 @@
+"use client";
+
 import {Provider} from "react-redux";
 import HelloRedux from "./HelloRedux";
 import {store} from "./store";
-import CounterRedux from "./CounterRedux.tsx"
-import AddRedux from "./AddRedux.tsx";
+import CounterRedux from "./CounterRedux"
+import AddRedux from "./AddRedux";
 import ReduxExamples from "./ReduxExamples";
 
 export default function MyRedux(){

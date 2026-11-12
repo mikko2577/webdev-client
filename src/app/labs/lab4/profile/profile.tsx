@@ -1,5 +1,5 @@
 export type Role = "" | "STUDENT" | "TA" | "FACULTY";
-export type Theme = "linght" | "dark";
+export type Theme = "light" | "dark";
 
 export type Profile = {
 	  firstName: string;
@@ -43,30 +43,30 @@ export function dateToHtml(date: Date | null){
 }
 
 export function htmlToDate(text: string){
-	if(!test) return null;
-	const [year, month, day]= test.split("-").map(Number);
+	if(!text) return null;
+	const [year, month, day]= text.split("-").map(Number);
 	return new Date(year, month -1 ,day);
 }
 
 export function validateProfile(profile: Profile){
-	const erroes: ProfileErrprs = {};
+	const errors: ProfileErrors = {};
 	if(profile.firstName.trim()==""){
-		errors.firsrName = "First name is requires.";
+		errors.firstName = "First name is requires.";
 	}
 	if(profile.lastName.trim()===""){
-		errors.lastNmae = "Last name is requires.";
+		errors.lastName = "Last name is requires.";
 	}
 	if(profile.password.trim()===""){
-		error.password = "Password needs at least 8 characters.";
+		errors.password = "Password needs at least 8 characters.";
 	}
 	if(!profile.dob || profile.dob > new Date()){
 		errors.dob = "Pick a date of birth in the past.";
 	}
 	if(profile.role === ""){
-		erroes.role = "Choose a role.";
+		errors.role = "Choose a role.";
 	}
 	if(profile.topics.length === 0){
-		error.topics = "Pick at least one topic.";
+		errors.topics = "Pick at least one topic.";
 	}
 	return errors;
 }

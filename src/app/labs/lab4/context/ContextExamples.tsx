@@ -1,8 +1,8 @@
 "use client";
 
-import{CounterProvider} from "./CounterContext.tsx";
-import ContextConterRead from "./ContextCounterRead.tsx";
-import ContextCounterWrite from "./ContextCounterWrite.tsx";
+import{CounterProvider} from "./CounterContext";
+import ContextConterRead from "./ContextCounterRead";
+import ContextCounterWrite from "./ContextCounterWrite";
 
 export default function ContextExamples(){
 	return(

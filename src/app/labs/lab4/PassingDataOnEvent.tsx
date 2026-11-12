@@ -1,6 +1,6 @@
 "use client";
 
-import PassingFunctions from "./PassingFunctions.tsx";
+import PassingFunctions from "./PassingFunctions";
 
 const hello = () => {
 	alert("Hello World");

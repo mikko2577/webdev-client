@@ -8,11 +8,11 @@ export type Todo = {
 
 type TodoStore = {
 	todos: Todo[];
-	tofo: Todo;
+	todo: Todo;
 	setTodo: (todo: Todo) => void;
 	addTodo: (todo: Todo) => void;
-	deletedTodo: (id: string) => void;
-	updateTodo: (todo: todo) => void;
+	deleteTodo: (id: string) => void;
+	updateTodo: (todo: Todo) => void;
 	toggleDone: (id: string) => void;
 };
 

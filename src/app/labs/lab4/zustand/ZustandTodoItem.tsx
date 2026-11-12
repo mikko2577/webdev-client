@@ -1,5 +1,14 @@
 import { useTodoStore, type Todo } from "./todoStore";
 
+// export function toggleDone(id){
+//   return(
+//     <label className="flex items-center gap-2">
+//         <input type="checkbox" checked={toggle.done} />
+//         <span className={toggle.done ? "line-through" : undefined}>{toggle.title}</span>
+//     </label>
+//   )
+// }
+
 export default function ZustandTodoItem({ todo }: { todo: Todo }) {
   const setTodo = useTodoStore((state) => state.setTodo);
   const deleteTodo = useTodoStore((state) => state.deleteTodo);
@@ -11,7 +20,7 @@ export default function ZustandTodoItem({ todo }: { todo: Todo }) {
       className="mb-1 flex items-center justify-between rounded border border-neutral-200 px-3 py-1"
     >
       <label className="flex items-center gap-2">
-        <input type="checkbox" checked={todo.done} onChange={() => toggleDone(todo.id)} />
+        <input type="checkbox" checked={todo.done} onChange={()=> toggleDone(todo.id)} />
         <span className={todo.done ? "line-through" : undefined}>{todo.title}</span>
       </label>
       <span className="flex gap-2">
@@ -34,11 +43,3 @@ export default function ZustandTodoItem({ todo }: { todo: Todo }) {
   );
 }
 
-export function toggleDone(id){
-  return(
-    <label className="flex items-center gap-2">
-        <input type="checkbox" checked={toggle.done} />
-        <span className={toggle.done ? "line-through" : undefined}>{toggle.title}</span>
-    </label>
-  )
-}

@@ -1,4 +1,4 @@
-import type { ProfileErrors } from "./Profile";
+import type { ProfileErrors } from "./profile";
 
 export default function ProfileAlert({
 	id,

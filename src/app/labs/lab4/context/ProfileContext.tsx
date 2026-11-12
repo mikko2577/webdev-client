@@ -6,9 +6,10 @@ type ProfileContextValue = {
 	setProfile: (profile: Profile) => void;
 };
 
-const ProfileContext = createContext<ProfileConetextValue | null>(null);
 
-export function ProfileProvider({children}:{childern: ReactNode}){
+const ProfileContext = createContext<ProfileContextValue | null>(null);
+
+export function ProfileProvider({children}:{children: ReactNode}){
 	const [profile, setProfile] = useState<Profile>(emptyProfile);
 	return(
 		<ProfileContext.Provider value={{profile, setProfile}}>

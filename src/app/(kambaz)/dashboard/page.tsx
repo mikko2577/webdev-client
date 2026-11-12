@@ -106,7 +106,7 @@ export default function Dashboard() {
           (a)=>(<CourseCard 
             key={a._id} 
             course={a}
-            onEdit={() => setCourse(c)}
+            onEdit={() => setCourse(a)}
             enrolled={isEnrolled(a._id)}
             onToggleEnroll={
               showAllCourses && currentUser

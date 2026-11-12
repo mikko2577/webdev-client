@@ -31,7 +31,7 @@ export default function StringStateVariables(){
 			<p>{lastName}</p>
 				<input
 				className="w-full max-w-sm rounded border-neutral-300 px-3 py-1.5"
-				value={lastName, lastName}
+				value={lastName}
 				onChange={(e)=>setLastName(e.target.value)}
 				id="wd-last-name"
 				/>

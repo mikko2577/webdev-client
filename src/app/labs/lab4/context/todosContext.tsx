@@ -7,9 +7,9 @@ export type Todo = {
 
 type TodosContextType = {
 	todos: Todo[];
-	addTodo?:(title: string) => void;
-	editTodo?:(id: number, title: string) => void;
-	deleteTodo?:(id: number) => void;
+	addTodo:(title: string) => void;
+	editTodo:(id: number, title: string) => void;
+	deleteTodo:(id: number) => void;
 }
 
 const TodosContext = createContext<TodosContextType | null>(null);
