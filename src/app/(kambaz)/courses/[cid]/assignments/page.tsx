@@ -1,5 +1,6 @@
 "use client";
 
+import {useEffect} from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { FaPlus, FaSearch } from "react-icons/fa";
@@ -13,11 +14,11 @@ export default function Assignments() {
   const { currentUser } = useAccountContext();
   const isFaculty = currentUser?.role === "FACULTY";
   const allAssignments = useAssignmentsStore((state) => state.assignments);
-  const deleteAssignment = useAssignmentsStore((state) => state.deleteAssignment,);
+  const deleteAssignment = useAssignmentsStore((state) => state.deleteAssignment);
   const setAssignments = useAssignmentsStore((state) => state.setAssignments);
   const addAssignment = useAssignmentsStore((state) => state.addAssignment);
   const updateAssignment = useAssignmentsStore((state) => state.updateAssignment);
-  const deleteAssignment = useAssignmentsStore((state) => state.deleteAssignment);
+
   
   const assignments = allAssignments.filter(
     (a) => (a.course === cid)
@@ -25,13 +26,13 @@ export default function Assignments() {
 
   useEffect(() => {
     const load = async () => {
-    setAssignments(await client.findAssignmentsForCourse(courseId));
+    setAssignments(await client.findAssignmentsForCourse(cid));
   };
   load();
-  }, [courseId]);
+  }, [cid]);
   
     const onAddAssignment = async () => {
-    const created = await client.createAssignmentForCourse(courseId, draft);
+    const created = await client.createAssignmentForCourse(cid, draft);
     addAssignment(created);
   };
     const onUpdateAssignment = async (assignment) => {
@@ -41,7 +42,7 @@ export default function Assignments() {
     const onDeleteAssignment = async (assignmentId: string) => {
     await client.deleteAssignment(assignmentId);
     deleteAssignment(assignmentId);
-
+  };
     return (
     <div id="wd-assignments">
       {/* search input, + Group, + Assignment */}
@@ -93,7 +94,7 @@ export default function Assignments() {
               isFaculty
                 ? () => {
                     if (confirm(`Delete assignment "${assignment.title}"?`)) {
-                      deleteAssignment(assignment._id);
+                      onDeleteAssignment(assignment._id);
                     }
                   }
                 : undefined
