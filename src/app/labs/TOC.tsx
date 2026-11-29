@@ -10,9 +10,12 @@ const LINKS = [
   { href: "/labs/lab2", id: "wd-lab2-link", label: "Lab 2", match: (p: string) => p.includes("/lab2") },
   { href: "/labs/lab3", id: "wd-lab3-link", label: "Lab 3", match: (p: string) => p.includes("/lab3") },
   { href: "/labs/lab4", id: "wd-lab4-link", label: "Lab 4", match: (p: string) => p.includes("/lab4") },
+  { href: "/labs/lab5", id: "wd-lab5-link", label: "Lab 5", match: (p: string) => p.includes("/lab5") },
   { href: "/", id: "wd-kambaz-link", label: "Kambaz", match: () => false },
   { href: "https://kambaz.dev/book/ch3", id: "wd-book-ch3-link", label: "Book Ch3", match: () => false },
-{href:"https://github.com/mikko2577/webdev-client/tree/a3",id:"wd-your-link",label:"Github", match: () => false}
+  { href: "https://github.com/mikko2577/webdev-client/tree/a5",id:"wd-your-link",label:"Github", match: () => false}
+  { href: "https://github.com/mikko2577/kambazserver/tree/a5", id: "wd-server-github", label: "Node Server GitHub", match: () => false },
+  { href: "https://kambazserver.onrender.com", id: "wd-server-render", label: "Render Server", match: () => false }
 ] as const;
       
 const activeStyle = {
