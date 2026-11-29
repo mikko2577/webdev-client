@@ -4,6 +4,12 @@ import QueryParameters from "./QueryParameters";
 import WorkingWithRemoteObjects from "./WorkingWithRemoteObjects";
 import WorkingWithRemoteArrays from "./WorkingWithRemoteArrays";
 import HttpClient from "./HttpClient";
+import WorkingWithRemoteObjectsAsynchronously from "./WorkingWithRemoteObjectsAsynchronously";
+import WorkingWithRemoteArraysAsynchronously from "./WorkingWithRemoteArraysAsynchronously";
+import HelloRoute from "./HelloRoute";
+import Calculator from "./Calculator";
+
+
 
 export default function Lab5() {
   const HTTP_SERVER = process.env.NEXT_PUBLIC_HTTP_SERVER;
@@ -26,6 +32,14 @@ export default function Lab5() {
       <br />
       <HttpClient/>
       <br />
+      <WorkingWithRemoteObjectsAsynchronously/>
+      <br />
+      <WorkingWithRemoteArraysAsynchronously/>
+      <br />
+      <HelloRoute />
+      <br />
+      <Calculator />
+      <br/>
     </div>
   );
 }

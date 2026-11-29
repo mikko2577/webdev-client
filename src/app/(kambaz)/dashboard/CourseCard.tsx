@@ -29,10 +29,10 @@ export default function CourseCard({
         href={`/courses/${course._id}/home`} 
         className="wd-dashboard-course-link block text-neutral-900 no-underline">
         <Image 
-          src={course.image} 
+          src={course.image || "/images/bunny.jpg"} 
           width={300} 
           height={160} 
-          alt={course.name} 
+          alt={course.name || null} 
           className="h-40 w-full object-cover"
         />
         <div className="p-4">

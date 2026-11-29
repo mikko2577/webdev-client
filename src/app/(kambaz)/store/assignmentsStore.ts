@@ -36,8 +36,8 @@ export const useAssignmentsStore = create<AssignmentsStore>((set) => ({
     set((state) => ({
       assignments: [
         ...state.assignments,
-        { ...assignment, _id: crypto.randomUUID() },
-      ],
+        // { ...assignment, _id: crypto.randomUUID() },
+        assignment],
     })),
   updateAssignment: (assignment) =>
     set((state) => ({
@@ -49,4 +49,7 @@ export const useAssignmentsStore = create<AssignmentsStore>((set) => ({
     set((state) => ({
       assignments: state.assignments.filter((a) => a._id !== assignmentId),
     })),
+  useAssignments: (assignments) => set({assignments}),
+
+
 }));

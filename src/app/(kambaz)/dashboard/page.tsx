@@ -1,29 +1,61 @@
 "use client";
 
-import {useState} from "react";
+import {useState, useEffect} from "react";
+import axios from "axios";
 import CourseCard from "./CourseCard";
 // import * as db from "../database";
 // sorganize data to store
-import {
-  emptyCourse,
-  useCoursesStore,
-  type Course,
-} from "../store/coursesStore";
+import type {Course} from "../store/coursesStore";
 import { useEnrollmentsStore } from "../store/enrollmentsStore";
 import { useAccountContext } from "../account/AccountContext";
 
+const HTTP_SERVER = process.env.NEXT_PUBLIC_HTTP_SERVER;
+const COURSE_API = `${HTTP_SERVER}/api/courses`;
+const axiosWithCredentials = axios.create({ withCredentials: true });
+
+const emptyCourse: Course = {
+  _id: "0",
+  term: "New Term",
+  name: "New Course",
+  number: "New Number",
+  startDate: "2023-09-10",
+  endDate: "2023-12-15",
+  department: "D123",
+  credits: 4,
+  description: "New description",
+  image: "/images/reactjs.jpg",
+};
+
 export default function Dashboard() {
   // const courses = db.courses;
-
-  const courses = useCoursesStore((state) => state.courses);
-  const addCourse = useCoursesStore((state) => state.addCourse);
-  const updateCourse = useCoursesStore((state) => state.updateCourse);
+  const [courses, setCourses] = useState<Course[]>([]);
   const [course, setCourse] = useState<Course>(emptyCourse);
-  const { currentUser } = useAccountContext();
+  const [showAllCourses, setShowAllCourses] = useState(false);
+
+  // const courses = useCoursesStore((state) => state.courses);
+  // const setCourses = useCoursesStore((state) => state.setCourses);
+  // const addCourse = useCoursesStore((state) => state.addCourse);
+  // const updateCourse = useCoursesStore((state) => state.updateCourse);
+  // const deleteCourse = useCoursesStore((state) => state.deleteCourse);
+
+  // const onAddCourse = async () => {
+  //   const newCourse = await client.createCourse(course);
+  //   addCourse(newCourse);
+  //  }
+  // const onDeleteCourse = async (courseId: string) => {
+  //   await client.deleteCourse(courseId);
+  //   deleteCourse(courseId);
+  // }
+  // const onUpdateCourse = async () => {
+  //   const saved = await client.updateCourse(course);
+  //   updateCourse(saved);
+  // }
+
   const enrollments = useEnrollmentsStore((state) => state.enrollments);
   const enroll = useEnrollmentsStore((state) => state.enroll);
   const unenroll = useEnrollmentsStore((state) => state.unenroll);
-  const [showAllCourses, setShowAllCourses] = useState(false);
+  const { currentUser } = useAccountContext();
+
   const isEnrolled = (courseId: string) =>
     enrollments.some(
       (e) => e.user === currentUser?._id && e.course === courseId,
@@ -33,11 +65,50 @@ export default function Dashboard() {
       ? courses
       : courses.filter((c) => isEnrolled(c._id));
 
+  //after every item is finished, reflash the website
+
+  async function loadCourses(){
+    try {
+      const { data} = await axiosWithCredentials.get(COURSE_API);
+      setCourses(data);
+    } catch {
+      setCourses([]);
+    }
+  }
+
+  // useEffect(() => {
+  //   const load = async () => {
+  //     setCourses(await client.findMyCourses());
+  //   };
+  //   load();
+  // }, [currentUser]);
+
+  useEffect(() => {
+    void loadCourses();
+  }, []);
+
+  async function addCourse(){
+    try {
+      await axiosWithCredentials.post(`${HTTP_SERVER}/api/users/current/courses`, course);
+      await loadCourses();
+    } catch {
+
+    }
+  }
+
+  async function updateCourse(){
+    await axiosWithCredentials.put(`${COURSE_API}/${course._id}`,course);
+    await loadCourses()
+  }
+
+  async function deleteCourse(courseId: string){
+    await axiosWithCredentials.delete(`${COURSE_API}/${courseId}`);
+    await loadCourses();
+  }
+
   return (
     <div id="wd-dashboard">
       <h1 id="wd-dashboard-title">Dashboard</h1> <hr />
-      <h2 id="wd-dashboard-published">Published Courses (3)</h2> 
-      <hr />
       <h5 className="flex flex-wrap items-center gap-2">
         New Course
         <button
@@ -52,7 +123,7 @@ export default function Dashboard() {
           type="button"
           className="rounded bg-blue-600 px-3 py-1.5 text-sm font-medium text-white"
           id="wd-add-new-course-click"
-          onClick={() => addCourse(course)}
+          onClick={addCourse}
         >
           Add
         </button>
@@ -60,7 +131,7 @@ export default function Dashboard() {
           type="button"
           className="rounded bg-yellow-400 px-3 py-1.5 text-sm font-medium"
           id="wd-update-course-click"
-          onClick={() => updateCourse(course)}
+          onClick={updateCourse}
         >
           Update
         </button>

@@ -6,19 +6,43 @@ import { FaPlus, FaSearch } from "react-icons/fa";
 import AssignmentItem from "./AssignmentItem";
 import { useAssignmentsStore } from "../../../store/assignmentsStore";
 import { useAccountContext } from "../../../account/AccountContext";
+import * as client from "../../client";
 
 export default function Assignments() {
   const { cid } = useParams<{ cid: string }>();
   const { currentUser } = useAccountContext();
   const isFaculty = currentUser?.role === "FACULTY";
   const allAssignments = useAssignmentsStore((state) => state.assignments);
-  const deleteAssignment = useAssignmentsStore(
-    (state) => state.deleteAssignment,
-  );
+  const deleteAssignment = useAssignmentsStore((state) => state.deleteAssignment,);
+  const setAssignments = useAssignmentsStore((state) => state.setAssignments);
+  const addAssignment = useAssignmentsStore((state) => state.addAssignment);
+  const updateAssignment = useAssignmentsStore((state) => state.updateAssignment);
+  const deleteAssignment = useAssignmentsStore((state) => state.deleteAssignment);
+  
   const assignments = allAssignments.filter(
     (a) => (a.course === cid)
   )
-  return (
+
+  useEffect(() => {
+    const load = async () => {
+    setAssignments(await client.findAssignmentsForCourse(courseId));
+  };
+  load();
+  }, [courseId]);
+  ...
+    const onAddAssignment = async () => {
+    const created = await client.createAssignmentForCourse(courseId, draft);
+    addAssignment(created);
+  };
+    const onUpdateAssignment = async (assignment) => {
+    const saved = await client.updateAssignment(assignment);
+    updateAssignment(saved);
+  };
+    const onDeleteAssignment = async (assignmentId: string) => {
+    await client.deleteAssignment(assignmentId);
+    deleteAssignment(assignmentId);
+
+    return (
     <div id="wd-assignments">
       {/* search input, + Group, + Assignment */}
       {/* h3 wd-assignments-title */}

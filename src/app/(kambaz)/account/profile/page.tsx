@@ -3,21 +3,31 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useAccountContext, type User } from "../AccountContext";
+import * as client from "../client";
+
 export default function Profile() {
   const [profile, setProfile] = useState<User | null>(null);
   const { currentUser, setCurrentUser } = useAccountContext();
   const router = useRouter();
+  
+  const signout = () => {
+    setCurrentUser(null);
+    router.push("/account/signin");
+  };
+
+  const updateProfile = async () =>{
+    const user = await client.updateUser(profile);
+    setCurrentUser(user);
+  }
+
   useEffect(() => {
     if (!currentUser) {
       router.push("/account/signin");
       return;
     }
-    setProfile(currentUser);
-  }, [currentUser, router]);
-  const signout = () => {
-    setCurrentUser(null);
-    router.push("/account/signin");
-  };
+      setProfile(currentUser);
+    }, [currentUser, router]);
+
   if (!profile) return null;
   return (
     <div id="wd-profile-screen" className="max-w-sm border border-gray-300 px-2">
@@ -34,14 +44,14 @@ export default function Profile() {
         placeholder="password"
         className="mb-2 w-full rounded border border-neutral-300 px-3 py-2"
         type="password"
-        value={profile.password}
+        value={profile.password || ""}
         onChange={(e) => setProfile({ ...profile, password: e.target.value })}
       />
       <input
         id="wd-firstname"
         placeholder="First Name"
         className="mb-2 w-full rounded border border-neutral-300 px-3 py-2"
-        value={profile.firstName}
+        value={profile.firstName || ""}
         onChange={(e) => setProfile({ ...profile, firstName: e.target.value })}
       />
       <input

@@ -56,4 +56,10 @@ export const useModulesStore = create<ModulesStore>((set) => ({
         m._id === moduleId ? { ...m, editing: true } : m,
       ),
     })),
+  addModule: (module) =>
+    set((state) => ({
+      modules: [...state.modules, module],
+    }))
+
+  setModules: (modules) => ({modules}),
 }));

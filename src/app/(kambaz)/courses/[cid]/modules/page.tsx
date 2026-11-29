@@ -5,6 +5,7 @@ import Module from "./Module";
 import Lesson from "./Lesson";
 import ModulesControls from "./ModulesControls";
 import { useModulesStore } from "../../../store/modulesStore";
+import * as client from "../../client";
 // import * as db from "../../../database";
 
 
@@ -12,7 +13,36 @@ export default function Modules() {
   const {cid} = useParams();
   const allModules = useModulesStore((state) => state.modules);
   const modules = allModules.filter((modules) => modules.course === cid);
+  const setModules = useModulesDtore((state) => state.setModules);
+  const addModule = useModulesStore((state) => state.assModule);
+  const deleteModule = setModulesStore((state) => state.deleteModule);
+  const updateModule = useModuleStore((state) => state.updateModule);
+
   //http://localhost:3000/courses/RS102/modules -> cid is RS102
+
+  useEffect(() => {
+    const load = async() => {
+      setModules(await client.findModulesForCourse(courseId));
+    };
+    load();
+  }, [courseId]);
+
+  const onAddModule = async() => {
+    const create = await client.createModuleForCourse(courseId, {
+      name: moduleName,
+    })
+    addModule(create);
+  }
+  
+  const onRemoveModule = async(moduleId: string) =>{
+    await client.deleteModule(moduleId);
+    deleteModule(moduleId);
+  };
+  const onUpdateModule = async(module) =>{
+    const saved = await client.updateModule(module);
+    updateModule(saved);
+  }
+
   return (
     <div className="mb-3 flex flex-wrap items-center gap-2">
       <ModulesControls />

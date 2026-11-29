@@ -29,11 +29,9 @@ export const useCoursesStore = create<CoursesStore>((set) => ({
   courses: coursesJson,
   addCourse: (course) =>
     set((state) => ({
-      courses: [
-        ...state.courses,
-        { ...emptyCourse, ...course, _id: crypto.randomUUID() },
-      ],
+      courses: [...state.courses, course],  
     })),
+  setCourses: (course) => set({courses}),
   deleteCourse: (courseId) =>
     set((state) => ({
       courses: state.courses.filter((course) => course._id !== courseId),
