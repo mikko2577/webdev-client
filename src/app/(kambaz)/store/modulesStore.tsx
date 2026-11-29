@@ -61,5 +61,5 @@ export const useModulesStore = create<ModulesStore>((set) => ({
       modules: [...state.modules, module],
     })),
 
-  setModules: (modules) => ({modules}),
+  setModules: (modules) => set({modules}),
 }));

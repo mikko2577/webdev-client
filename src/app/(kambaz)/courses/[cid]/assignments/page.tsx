@@ -29,7 +29,7 @@ export default function Assignments() {
   };
   load();
   }, [courseId]);
-  ...
+  
     const onAddAssignment = async () => {
     const created = await client.createAssignmentForCourse(courseId, draft);
     addAssignment(created);
