@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import {useCoursesStore, type Course} from "../store/coursesStore";
+import { NextRequest } from "next/server";
 
 export default function CourseCard({
   // id,
@@ -32,7 +33,7 @@ export default function CourseCard({
           src={course.image || "/images/bunny.jpg"} 
           width={300} 
           height={160} 
-          alt={course.name || null} 
+          alt={course.name || ""} 
           className="h-40 w-full object-cover"
         />
         <div className="p-4">

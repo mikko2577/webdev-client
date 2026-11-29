@@ -31,15 +31,15 @@ export default function Assignments() {
   load();
   }, [cid]);
   
-    const onAddAssignment = async () => {
+  const onAddAssignment = async (draft: any) => {
     const created = await client.createAssignmentForCourse(cid, draft);
     addAssignment(created);
   };
-    const onUpdateAssignment = async (assignment) => {
+  const onUpdateAssignment = async (assignment: any) => {
     const saved = await client.updateAssignment(assignment);
     updateAssignment(saved);
   };
-    const onDeleteAssignment = async (assignmentId: string) => {
+  const onDeleteAssignment = async (assignmentId: string) => {
     await client.deleteAssignment(assignmentId);
     deleteAssignment(assignmentId);
   };

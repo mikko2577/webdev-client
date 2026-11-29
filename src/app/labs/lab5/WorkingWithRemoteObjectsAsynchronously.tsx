@@ -5,7 +5,7 @@ import {useState, useEffect} from "react";
 import * as client from "./client";
 
 export default function WorkingWithRemoteObjectsAsynchronously(){
-	const [assignment, setAssignment] = useState({});
+	const [assignment, setAssignment] = useState<any>({});
 	const fetchAssignment = async () =>{
 		setAssignment(await client.fetchAssignment());
 	};

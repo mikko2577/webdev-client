@@ -28,10 +28,12 @@ type AssignmentsStore = {
   addAssignment: (assignment: Assignment) => void;
   updateAssignment: (assignment: Assignment) => void;
   deleteAssignment: (assignmentId: string) => void;
+  setAssignments: (assignments: Assignment[]) => void;
 };
 
 export const useAssignmentsStore = create<AssignmentsStore>((set) => ({
   assignments: assignmentsJson as Assignment[],
+  
   addAssignment: (assignment) =>
     set((state) => ({
       assignments: [
@@ -49,7 +51,7 @@ export const useAssignmentsStore = create<AssignmentsStore>((set) => ({
     set((state) => ({
       assignments: state.assignments.filter((a) => a._id !== assignmentId),
     })),
-  useAssignments: (assignments) => set({assignments}),
+  setAssignments: (assignments) => set({ assignments }),
 
 
 }));

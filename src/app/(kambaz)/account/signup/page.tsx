@@ -39,10 +39,10 @@ export default function Signup() {
   };
 
 
-  const updateProfile = async () =>{
-    const user = await client.updateUser(profile);
-    setCurrentUser(user);
-  }
+  // const updateProfile = async () =>{
+  //   const user = await client.updateUser(profile);
+  //   setCurrentUser(user);
+  // }
   return (
     <div id="wd-signup-screen" className="max-w-sm">
       <h3 className="mb-3 text-2xl font-semibold">Sign up</h3>

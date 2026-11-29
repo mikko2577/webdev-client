@@ -83,7 +83,7 @@ export default function WorkingWithRemoteObjects(){
 				id="wd-assignment-score"
 				value={assignment.score}
 				style={{border: "1px solid grey"}}
-				onChange={(e)=>setAssignment({...assignment, score: e.target.value})}
+				onChange={(e)=>setAssignment({...assignment, score: Number(e.target.value)})}
 
 			/>
 			<br /> 
@@ -96,7 +96,7 @@ export default function WorkingWithRemoteObjects(){
 			</a>
 			<input id="wd-assignment-completed"
 				type="checkbox"
-				value={assignment.completed}
+				checked={assignment.completed}
 				onChange={(e)=>setAssignment({...assignment, completed: e.target.checked})}/>
 			<br />
 			<br />

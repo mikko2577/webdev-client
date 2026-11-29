@@ -2,6 +2,8 @@
 
 import { create } from "zustand";
 import modulesJson from "../database/modules.json";
+import { NextRequest } from "next/server";
+
 
 export type Lesson = {
   _id: string;
@@ -21,10 +23,12 @@ export type CourseModule = {
 
 type ModulesStore = {
   modules: CourseModule[];
-  addModule: (module: { name: string; course: string }) => void;
+  // addModule: (module: { name: string; course: string }) => void;
   deleteModule: (moduleId: string) => void;
   updateModule: (module: CourseModule) => void;
   editModule: (moduleId: string) => void;
+  addModule: (module: CourseModule) => void;
+  setModules: (modules: CourseModule[]) => void;
 };
 
 export const useModulesStore = create<ModulesStore>((set) => ({
@@ -56,10 +60,11 @@ export const useModulesStore = create<ModulesStore>((set) => ({
         m._id === moduleId ? { ...m, editing: true } : m,
       ),
     })),
-  addModule: (module) =>
-    set((state) => ({
-      modules: [...state.modules, module],
-    })),
+  
+  // addModule: (module) =>
+  //   set((state) => ({
+  //     modules: [...state.modules, module],
+  //   })),
 
-  setModules: (modules) => set({modules}),
+  setModules: (modules) => set({ modules }),
 }));

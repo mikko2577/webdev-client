@@ -6,16 +6,18 @@ import { FaTrash } from "react-icons/fa";
 import { FaPlusCircle } from "react-icons/fa";
 import {TiDelete} from "react-icons/ti";
 import { FaPencilAlt } from "react-icons/fa";
+import axios from "axios";
 
 
 export default function WorkingWithRemoteArraysAsynchronously(){
-	const [todos, setTodos] = useState([]);
-	const [errorMessage, setErrorMessage] = useState(null);
+	const [todos, setTodos] = useState<any[]>([]);
+	// const [errorMessage, setErrorMessage] = useState(null);
+	const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
 	const fetchTodos = async () => {
 		setTodos(await client.fetchTodos());
 	};
-	const removeTodo = async (todo) =>{
+	const removeTodo = async (todo: any) =>{
 	setTodos(await client.removeTodo(todo));
 	};
 
@@ -30,22 +32,26 @@ export default function WorkingWithRemoteArraysAsynchronously(){
 		setTodos([...todos, newTodo]);
 	};
 
-	const deleteTodo = async (todo) => {
+	const deleteTodo = async (todo: any) => {
 		try{
 			await client.deleteTodo(todo);
 			setTodos(todos.filter((t)=>t.id !== todo.id));
 		} catch (error) {
-			setErrorMessage(error.response.data.message);
+			if (axios.isAxiosError(error)) {
+		    setErrorMessage(error.response?.data?.message || error.message);
+		} else {
+		    setErrorMessage("An unexpected error occurred");
+			}
 		}
 	};
 
 
-	const editTodo = (todo) => {
+	const editTodo = (todo: any) => {
 		setTodos(todos.map((t) => (t.id === todo.id ? {
 			...todo, editing: true} : t)));
 	}
 
-	const updateTodo = async (todo)=>{
+	const updateTodo = async (todo: any)=>{
 		await client.updateTodo(todo);//put
 		setTodos(todos.map((t) => (t.id === todo.id ? todo : t)));
 

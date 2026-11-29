@@ -1,5 +1,6 @@
 "use client";
 
+import {useState, useEffect} from "react";
 import { useParams } from "next/navigation";
 import Module from "./Module";
 import Lesson from "./Lesson";
@@ -10,25 +11,25 @@ import * as client from "../../client";
 
 
 export default function Modules() {
-  const {cid} = useParams();
+  const {cid} = useParams<{cid: string}>();
   const allModules = useModulesStore((state) => state.modules);
   const modules = allModules.filter((modules) => modules.course === cid);
-  const setModules = useModulesDtore((state) => state.setModules);
-  const addModule = useModulesStore((state) => state.assModule);
-  const deleteModule = setModulesStore((state) => state.deleteModule);
-  const updateModule = useModuleStore((state) => state.updateModule);
+  const setModules = useModulesStore((state) => state.setModules);
+  const addModule = useModulesStore((state) => state.addModule);
+  const deleteModule = useModulesStore((state) => state.deleteModule);
+  const updateModule = useModulesStore((state) => state.updateModule);
 
   //http://localhost:3000/courses/RS102/modules -> cid is RS102
 
   useEffect(() => {
     const load = async() => {
-      setModules(await client.findModulesForCourse(courseId));
+      setModules(await client.findModulesForCourse(cid));
     };
     load();
-  }, [courseId]);
+  }, [cid]);
 
-  const onAddModule = async() => {
-    const create = await client.createModuleForCourse(courseId, {
+  const onAddModule = async(moduleName: string) => {
+    const create = await client.createModuleForCourse(cid, {
       name: moduleName,
     })
     addModule(create);
@@ -38,7 +39,7 @@ export default function Modules() {
     await client.deleteModule(moduleId);
     deleteModule(moduleId);
   };
-  const onUpdateModule = async(module) =>{
+  const onUpdateModule = async(module: any) =>{
     const saved = await client.updateModule(module);
     updateModule(saved);
   }

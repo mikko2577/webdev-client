@@ -8,7 +8,7 @@ export default function WorkingWithRemoteArrays(){
 	const [todo, setTodo] = useState({
 		id: "1",
 		title:"",
-		Completed:false});
+		completed:false});
 
 	return(
 		<div>
@@ -73,7 +73,7 @@ export default function WorkingWithRemoteArrays(){
 			href={`${API}/${todo.id}/complete`}>
 			Complete Todo with ID = {todo.id}
 		</a>
-		<input value={todo.completed}
+		<input checked={todo.completed}
 			type="checkbox"
 			style={{border: "1px solid grey"}}
 			onChange={(e)=>setTodo({ ...todo, completed: e.target.checked})} />
