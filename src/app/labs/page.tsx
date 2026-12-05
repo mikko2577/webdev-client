@@ -18,7 +18,10 @@ export default function Labs() {
           <Link href="/labs/lab4" id="wd-lab4-link">Lab 4: Client State</Link>
         </li>
         <li>
-          <Link href="/labs/lab5">Lab 5</Link>
+          <Link href="/labs/lab5">Lab 5: Back End</Link>
+        </li>
+        <li>
+          <Link href="/labs/lab6">Lab 6: MongoDB</Link>
         </li>
       </ul>
     </div>

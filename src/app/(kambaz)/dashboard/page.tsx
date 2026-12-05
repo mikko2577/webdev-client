@@ -6,7 +6,8 @@ import CourseCard from "./CourseCard";
 // import * as db from "../database";
 // sorganize data to store
 import type {Course} from "../store/coursesStore";
-import { useEnrollmentsStore } from "../store/enrollmentsStore";
+// import { useEnrollmentsStore } from "../store/enrollmentsStore";
+import * as client from "../courses/client";
 import { useAccountContext } from "../account/AccountContext";
 
 const HTTP_SERVER = process.env.NEXT_PUBLIC_HTTP_SERVER;
@@ -51,15 +52,42 @@ export default function Dashboard() {
   //   updateCourse(saved);
   // }
 
-  const enrollments = useEnrollmentsStore((state) => state.enrollments);
-  const enroll = useEnrollmentsStore((state) => state.enroll);
-  const unenroll = useEnrollmentsStore((state) => state.unenroll);
+  // const enrollments = useEnrollmentsStore((state) => state.enrollments);
+  // const enroll = useEnrollmentsStore((state) => state.enroll);
+  // const unenroll = useEnrollmentsStore((state) => state.unenroll);
   const { currentUser } = useAccountContext();
 
-  const isEnrolled = (courseId: string) =>
-    enrollments.some(
-      (e) => e.user === currentUser?._id && e.course === courseId,
-    );
+  // enrollments now come from the server (MongoDB) instead of the local store
+  const [myCourseIds, setMyCourseIds] = useState<string[]>([]);
+
+  // const isEnrolled = (courseId: string) =>
+  //   enrollments.some(
+  //     (e) => e.user === currentUser?._id && e.course === courseId,
+  //   );
+  const isEnrolled = (courseId: string) => myCourseIds.includes(courseId);
+
+  async function loadMyCourses(){
+    if (!currentUser) {
+      setMyCourseIds([]);
+      return;
+    }
+    try {
+      const mine = (await client.findMyCourses()) as Course[];
+      setMyCourseIds(mine.map((c) => c._id));
+    } catch {
+      setMyCourseIds([]);
+    }
+  }
+
+  async function enroll(userId: string, courseId: string){
+    await client.enrollIntoCourse(userId, courseId);
+    await loadMyCourses();
+  }
+
+  async function unenroll(userId: string, courseId: string){
+    await client.unenrollFromCourse(userId, courseId);
+    await loadMyCourses();
+  }
   const visibleCourses =
     showAllCourses || !currentUser
       ? courses
@@ -87,10 +115,15 @@ export default function Dashboard() {
     void loadCourses();
   }, []);
 
+  useEffect(() => {
+    void loadMyCourses();
+  }, [currentUser]);
+
   async function addCourse(){
     try {
       await axiosWithCredentials.post(`${HTTP_SERVER}/api/users/current/courses`, course);
       await loadCourses();
+      await loadMyCourses();
     } catch {
 
     }
