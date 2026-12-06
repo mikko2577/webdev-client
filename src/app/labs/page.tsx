@@ -24,6 +24,14 @@ export default function Labs() {
           <Link href="/labs/lab6">Lab 6: MongoDB</Link>
         </li>
       </ul>
+      <h2>Kambaz</h2>
+      <ul>
+        <li><Link href="/">Kambaz Home</Link></li>
+        <li><Link href="/dashboard">Dashboard</Link></li>
+        <li><Link href="/account/signin">Sign in</Link></li>
+        <li><Link href="/account/signup">Sign up</Link></li>
+        <li><Link href="/account/profile">Profile</Link></li>
+      </ul>
     </div>
   );
 }

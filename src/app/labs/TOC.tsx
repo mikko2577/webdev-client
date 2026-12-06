@@ -14,9 +14,9 @@ const LINKS = [
   { href: "/labs/lab6", id: "wd-lab6-link", label: "Lab 6", match: (p: string) => p.includes("/lab6") },
   { href: "/", id: "wd-kambaz-link", label: "Kambaz", match: () => false },
   { href: "https://kambaz.dev/book/ch3", id: "wd-book-ch3-link", label: "Book Ch3", match: () => false },
-  { href: "https://github.com/mikko2577/webdev-client/tree/a5",id:"wd-github",label:"Github", match: () => false},
-  { href: "https://github.com/mikko2577/kambazserver/tree/a5", id: "wd-server-github", label: "Node Server GitHub", match: () => false },
-  { href: "https://kambazserver.onrender.com", id: "wd-server-render", label: "Render Server", match: () => false }
+  { href: "https://github.com/mikko2577/webdev-client/tree/a6",id:"wd-github",label:"Github", match: () => false},
+  { href: "https://github.com/mikko2577/kambazserver/tree/a6", id: "wd-server-github", label: "Node Server GitHub", match: () => false },
+  { href: process.env.NEXT_PUBLIC_HTTP_SERVER ?? "", id: "wd-server-render", label: "Node Server", match: () => false }
 ] as const;
       
 const activeStyle = {
