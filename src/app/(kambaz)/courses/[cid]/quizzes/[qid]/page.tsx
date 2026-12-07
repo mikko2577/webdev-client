@@ -5,7 +5,7 @@ import { useParams } from "next/navigation";
 import Link from "next/link";
 import { useAccountContext } from "../../../../account/AccountContext";
 import * as client from "../client";
-import DetailsEditor from "./DetailsEditor";
+// import DetailsEditor from "./DetailsEditor";
 import QuizTaking from "./QuizTaking";
 
 export default function QuizDetails() {
